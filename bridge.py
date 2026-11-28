@@ -230,8 +230,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/capabilities":
             self.server.refresh_generator()
             return self.reply(200, self.server.capabilities)
+        # derp    
         files = {"/": ("index.html", "text/html"), "/score.js": ("score.js", "text/javascript"),
-                 "/hardware.js": ("hardware.js", "text/javascript")}
+                 "/hardware.js": ("hardware.js", "text/javascript"),"svg-io.js":("svg-io.js", "text/javascript")}
         if path in files:
             name, mime = files[path]
             try:
