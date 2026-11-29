@@ -226,20 +226,18 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def do_GET(self):
-        path = urlsplit(self.path).path
-        if path == "/capabilities":
-            self.server.refresh_generator()
-            return self.reply(200, self.server.capabilities)
-        # derp    
-        files = {"/": ("index.html", "text/html"), "/score.js": ("score.js", "text/javascript"),
-                 "/hardware.js": ("hardware.js", "text/javascript"),"svg-io.js":("svg-io.js", "text/javascript")}
-        if path in files:
-            name, mime = files[path]
-            try:
-                return self.reply(200, (ROOT / name).read_bytes(), mime)
-            except FileNotFoundError:
-                return self.reply(404, {"error": f"Missing {name}"})
-        self.reply(404, {})
+        files = {
+            "/": ("index.html", "text/html"),
+            "/score.js": ("score.js", "text/javascript"),
+            "/hardware.js": ("hardware.js", "text/javascript"),
+            "/svg-io.js": ("svg-io.js", "text/javascript")
+        }
+
+        if self.path in files:
+            name, mime = files[self.path]
+            self.reply(200, (ROOT / name).read_bytes(), mime)
+        else:
+            self.reply(404, {})
 
     def do_POST(self):
         server = self.server
